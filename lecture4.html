@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дәріс №4. Қазақстан Республикасында ғылыми- зерттеу жұмыстарын ұйымдастыру</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+.governance-card {
+            flex: 1;
+            background-color: var(--color-card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--color-accent-main); /* Главный акцент */
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.2);
+            text-align: center;
+        }
+        .governance-card h3 {
+            color: var(--color-accent-main);
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Дәріс №4. Қазақстан Республикасында ғылыми- зерттеу жұмыстарын ұйымдастыру</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Басты бет</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Дәрістер</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+           <h2><b>Лекция мақсаты </b>- ғылым құрылысын ұйымдастырумен таныстыру.</h2>
+            <p class="paragraph-indent">Ғылыми-техникалық прогресті қамтамасыз етудің өндірісаралық функцияларындағы елдегі ғылыми зерттеудің дамуын басқаруды мына органдар жүзеге асырады:</p>
+        
+        <div class="card-grid">
+            <div class="governance-card">
+                <h3>ҚР Жоғарғы Кеңесі</h3>
+                <p>Басқаруды арнайы өндірісаралық мемлекеттік комитетінің басқаруы арқылы жүзеге асырады.</p>
+            </div>
+            <div class="governance-card">
+                <h3>ҚР Мемлекеттік комитеті</h3>
+                <p>Ғылыми зерттеу облысында елдің ғылыми және ғылыми-техникалық мәселелерін үйлестіреді.</p>
+            </div>
+        </div>
+            
+            <p class="paragraph-indent">
+                Ғылыми-техникалық прогресті қамтамасыз етудің өндірісаралық қойылған функцияларында, арнайы өндірісаралық мемлекеттік комитетінің басқаруы арқылы елде ғылыми зерттеудің дамуын басқаруды ҚР Жоғарғы Кеңесі жүзеге асырады.
+            </p>
+            <p class="paragraph-indent">ҚР Мемлекеттік комитетінің ғылыми зерттеу облысында елдің ғылыми және ғылыми-техникалық мәселелерінің мәдениеті мен ауылшаруашылығы үшін актуальды шешімдер үшін ЖОО-ның ғылыми потенциалын толықтай қолдануда халықтық білімді мүмкіндігінше кіргізеді. Осы мақсатта ғылыми зерттеуді кеңінен қолдану үшін ЖОО-ның профессорлы-оқытушылар құрамының, жоғары мектептің негізгі ғылыми ядросын құрайтындарының көңілін аударады. Ғылыми зерттеудің орындалуы әр оқытушының өзіндік жоспарында қаралады және олар мембюджет арқылы қамтамасыз етіледі.</p>
+            <p class="paragraph-indent">ЖОО-да, ғылыми зерттеудің жоғары тиімділігін қамтамасыз етуде ғылым бағыттарының дамуы үшін, ғылыми орындар- мәселелі ғылыми-зерттеу зертханалар ұйымдастырылған, кейбір жағдайда өзіндік ғылыми орындар- ғылыми-зерттеу институттар құрылады. Мәселелі зертхнанлар және ҒЗИ үшін арнайы ғылыми және ғылыми-техникалық қызметкерлер бөлінеді.</p>
+        
+        
+
+            <p class="paragraph-indent">Кафедраларда, мәселелі зертханаларда және ҒЗИ-да негізінен фундаменттік және іздеу тақырыптары игеріледі. Негізгі зерттеу профессорлар және оқытушылар арқылы орындалады, және ол талапқа сай қосымша жұмыс уақытында (алты сағат жұмыс уақытының үстіне), қосымша ақымен мекемелер және ұйымдармен өндірістік министрлігі және ведоство бойынша шаруашылық келісім негізінде орындалады. Кафедра Шаруашылық келісімінің орындалуы үшін студенттер және аспиранттар, оқу-көмекші персоналдар жағдайына қарай, белгілі бір деңгейде қосымша қызметкерлер штатын құруға құқы бар. ЖОО-да шаруашылық келісімді ғылыми зерттеу ұйымдары үшін Ғылыми-зерттеу секторы деп аталатын (ҒЗС), қаржылық есебінің дұрыстығын, зерттеудің сапасын және уақытында орындалуын бақылауды жүзеге асыратын басқару жүйесі құрылады. Осы мақсатта ҒЗС-да есеп бөлімі (бухалтерия) ұйымдастырылады.</p>
+            <p class="paragraph-indent">ЖОО-да, ғылыми зерттеудің жоғары тиімділігін қамтамасыз етуде ғылым бағыттарының дамуы үшін, ғылыми орындар- мәселелі ғылыми-зерттеу зертханалар ұйымдастырылған, кейбір жағдайда өзіндік ғылыми орындар- ғылыми-зерттеу институттар құрылады. Мәселелі зертханалар және ҒЗИ үшін арнайы ғылыми және ғылыми-техникалық қызметкерлер бөлінеді.</p>
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture3.html">⬅️
+ Алдыңғы дәріс</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Келесі дәріс ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Тестті бастау</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>4-дәріс бойынша тест</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. Қазақстан Республикасында ғылыми-зерттеу жұмыстарын ұйымдастырудың негізгі мақсаты</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> Қазақстан Республикасында ғылыми-зерттеу жұмыстарын ұйымдастырудың негізгі мақсаты </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Тек шетелдік жобаларды орындау </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Білім беруді қысқарту </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Экономикалық есептер жүргізу </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Тек жеке зерттеу жүргізу </label>
+        </div>
+        <div class="test-question">
+          <p>2. Қазақстанда ғылымды мемлекеттік деңгейде үйлестіретін негізгі орган</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> ҚР Ғылым және жоғары білім министрлігі </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> ҚР Экология министрлігі </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> ҚР Денсаулық сақтау министрлігі </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> ҚР Ішкі істер министрлігі </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> ҚР Энергетика министрлігі </label>
+        </div>
+        <div class="test-question">
+          <p>3. Ғылыми зерттеулерді қаржыландырудың басты көзі</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Мемлекеттік бюджет және гранттық бағдарламалар </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Тек жеке инвестициялар </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Шетелдік несие </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Әлеуметтік жобалар </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Демеушілік көмек </label>
+        </div>
+        <div class="test-question">
+          <p>4. Ғылыми-зерттеу институттарының негізгі функциясы</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Ғылыми жобаларды орындау және жаңа білім өндіру </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Тек әкімшілік қызмет атқару </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Коммерциялық қызмет жүргізу </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Оқу процесін бақылау </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Мәдени іс-шаралар ұйымдастыру </label>
+        </div>
+        <div class="test-question">
+          <p>5. Қазақстан Республикасындағы ғылым саласындағы негізгі заң</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> «Ғылым туралы» Қазақстан Республикасының заңы </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> «Білім туралы» заңы </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> «Инновациялар туралы» заңы </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> «Мемлекеттік қызмет туралы» заңы </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> «Ақпараттандыру туралы» заңы </label>
+        </div>
+        <div class="test-question">
+          <p>6. Ғылыми-зерттеу жұмыстарының негізгі бағыттары</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> Іргелі, қолданбалы және тәжірибелік зерттеулер </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Тек әлеуметтік зерттеулер </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Тек техникалық зерттеулер </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Тек шетелдік бағдарламалар </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Тек статистикалық есептер </label>
+        </div>
+        <div class="test-question">
+          <p>7. ҚР-дағы ұлттық ғылыми кеңестердің рөлі</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> Ғылыми жобаларды сараптау және қаржыландыруға ұсыну </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Университеттерді аккредитациялау </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Кітапхана қызметін ұйымдастыру </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Кітапхана қызметін ұйымдастыру </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Оқу бағдарламаларын бекіту </label>
+        </div>
+        <div class="test-question">
+          <p>8. Ғылыми жобалар конкурсы қалай өткізіледі</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> Ашық конкурс негізінде өтінім қабылдау арқылы </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Тек шақырылған ұйымдарға </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Жабық форматта </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Тек министрліктер арқылы </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Шетелдік сарапшыларсыз </label>
+        </div>
+        <div class="test-question">
+          <p>9. Ғылыми ұйымдардың негізгі міндеттерінің бірі</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> Зерттеу нәтижелерін тәжірибеде қолдану </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Тек есеп жазу </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Тек конференция өткізу </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Әдебиет жинау </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Тест жүргізу </label>
+        </div>
+        <div class="test-question">
+          <p>10. Ғылыми зерттеу жұмыстарының нәтижесін бағалау өлшемдері</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> Өзектілік, жаңашылдық, практикалық маңыздылық, жарияланым саны </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Құжат көлемі </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Беттер саны </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Қаржыландыру сомасы </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Автор саны </label>
+        </div>
+
+      <button type="submit">✅ Тапсыру</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Авторлық құқықпен қорғалатын нысандар туралы мәліметтерді мемлекеттік тізілімге енгізу жөніндегі №18807 куәлік, 2021 жылғы 17 маусым</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Келесі дәріс";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Барлық сұрақтарға жауап беріңіз.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Құттықтаймыз! Нәтиже: ${percent}% — Келесі дәріс ашылды. 2 секундтан кейін бетке қайтамыз...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Нәтиже: ${percent}%. Қайта тапсырып көріңіз.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Қайта тапсыру";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дәріс №2. Ақпаратты іздеуді ұйымдастыру</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+        
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: "Times New Roman", Times, serif;
+
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+    /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Дәріс №2. Ақпаратты іздеуді ұйымдастыру</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Басты бет</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Дәрістер</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+    <header class="header">
+        
+        Ғылыми-зерттеу жұмыстарын жоспарлау және ұйымдастыру кезеңдері.
+    </header>
+
+    <div class="steps-container">
+        <div class="step-card yellow-block">
+            <span class="step-number">1</span>
+            <div class="text-content">
+                Ғылыми-зерттеу жұмыстарын жоспарлау мен ұйымдастырудың негізгі кезеңдері.
+            </div>
+        </div>
+
+        <div class="step-card light-yellow-block">
+            <span class="step-number">2</span>
+            <div class="text-content">
+                Зерттеу мақсаты мен міндеттерін анықтау.
+            </div>
+        </div>
+        
+        <div class="step-card light-yellow-block">
+            <span class="step-number">3</span>
+            <div class="text-content">
+                Ғылыми проблеманың теориясы мен зерттеу әдістемесімен танысу.
+            </div>
+        </div>
+
+        <div class="step-card light-green-block">
+            <span class="step-number">4</span>
+            <div class="text-content">
+                Зерттеу нысанын ажырату.
+            </div>
+        </div>
+        
+        <div class="step-card green-block">
+            <span class="step-number">5</span>
+            <div class="text-content">
+                Зерттеу нәтижесінде алынған мәліметтердің шынайылығын, біртектілігін, салыстыруға болатындығын және толыққандылығын бағалау.
+            </div>
+        </div>
+
+        <div class="step-card dark-blue-block">
+            <span class="step-number">6</span>
+            <div class="text-content">
+                Алынған мәліметтерді әртүрлі әдістер көмегімен, соның ішінде статистикалық, математикалық, өңдеу және талдама жасау.
+            </div>
+        </div>
+
+        <div class="step-card teal-block">
+            <span class="step-number">7</span>
+            <div class="text-content">
+                Қорытындылар мен ұсыныстардың ғылыми негізделуі.
+            </div>
+        </div>
+
+        <div class="step-card blue-block">
+            <span class="step-number">8</span>
+            <div class="text-content">
+                Зерттеу еріп рәсімдеу.
+            </div>
+        </div>
+
+        <div class="step-card dark-blue-block">
+            <span class="step-number">9</span>
+            <div class="text-content">
+                Ғылыми есепті дайындау.
+            </div>
+        </div>
+        
+    </div>
+    </div>
+
+
+            <h2><b>Лекция мақсаты </b>- ғылыми ақпараттарды іздеумен таныстыру.</h2>
+            <p class="paragraph-indent">
+                <strong>Маңызды сөздер:</strong> ғылыми құжаттар, басылымдар
+            </p>
+            <p class="paragraph-indent">Қазіргі кезде әртүрлі ғылыми коммуникация жүйесі бар. Олардың бір бөлігі дәстүрлі формада ақпараттық орталықтар және кітапханалар болып табылады, ал екінші бөлігі- берілген сеть арқылы. Мұндай принциптерге ақпарат жеткізушілерге ғылыми және техникалық ақпаратты Мемлекеттік жүйе (ҒТАМЖ) және сәйкесінше ҒТИ Халықаралық жүйесі жатады.</p>
+            <p class="paragraph-indent"><strong>Ғылыми құжаттар және басылымдар</strong></p>
+            <p class="paragraph-indent"><strong>Ғылыми құжат деп</strong> - ғылыми-техникалық ақпараттардан тұратын және оларды қолдану және сақтауға арналған материальдық объектіні айтады. Сонымен қатар сан жағынан ақпараттық ресурстар және ақпараттық өнімді сипаттайтын құрылымдық бірлікті айтады.</p>
+            <p class="paragraph-indent">Ақпараттарды көрсету әдістері бойынша құжаттар: <i>тексттік</i>, яғни кітаптар, журналдар, есептеулер (отчеты) және т.б.; <i>графикалық</i>, яғни кестелер, сызбалар, диаграммалар; <i>аудиовизальдық</i>, яғни кино- және видеофильмдер, дауыстық жазылымдар (звукозаписи); машинамен оқу (машиночитаемые), мысалы: микрофондағы көрсетілімдер (база данные) және т.б. болып бөлінеді.</p>
+            <p class="paragraph-indent"><strong>Алғашқы құжаттар және басылымдар. </strong>Алғашқы құжаттар екінші құжаттар сияқты басылымға шығатын (опубликованные) және басылымға шықпайтын (неопубликованные) болып екіге бөлінеді.</p>
+            <p class="paragraph-indent">Бірінші құжаттарға – кітаптар, (яғни тексттік басылым көлемі 48 беттен асатын); брошюралар, (яғни тексттік басылым көлемі 4 беттен 48 бетке дейін);</p>
+            <p class="paragraph-indent">Кітаптар және брошюралар ақылы және ақысыз болып, сонымен қатар ғылыми, оқу, анықтаушы-құжаттық, әйгілі-ғылыми және ғылыми дисциплиналар және ғылыми өндірістер бойынша да бөлінеді. Кітаптар және брошюралар арасында ғылыми маңызға ие көбіне монографиялар кіреді. Олар бір немесе бірнеше авторлар шығарған бір мәселелерді немесе тақырыпты жан-жақты зерттеуден тұрады. Сонымен қатар бір немесе бірнеше авторлар шығармалары қатарынан тұратын рефераттар, әртүрлі арнайы немесе ғылыми материалдардан тұратын ғылыми еңбектер жинақтары да жатады.</p>
+            <p class="paragraph-indent">Оқулық шығару мақсаты бойынша оқулықтар және оқу пособиялары шығарылады. Олар- оқу және оқыту үшін арнайы формадағы ғылыми және негізггі сипаттамалар мәліметтердің периодтық емес басылымдар. Қоғамдық немесе мемлекеттік мекемелердің атынан шығатын кейбір басылымдарды арнайы басылымдар (официальными) деп атайды. Олар заңды, нормативті немесе директивті сипаттамаларды көрсететін материалдардан тұрады.</p>
+            <p class="paragraph-indent">Техникалық басылымдардың арнайы түрлеріне шығарылатын өнімнің сапасы ( стандарты, инструкциясы, типтік жағдайы, методикалық нұсқау және т.б.) және ғылыми-технкалық деңгейі көрсетілген нормативті-техникалық документация кіреді. Стандарт- компотенттік органдар бекіткен және стандартизация объектісінің талаптарына ереже, нормаларына сай құрылған нормативті-техникалық құжат. Стандарттар категориясына қарай 4-ке бөлінеді: мемлекеттік (ГОСТ); өндірістік (ОСТы), республикалық стандарт (РСТ) және мекемелер стандарты (біріккен) (СТП). Стандарттар мазмұнына қарай: техникалық жағдайы және талаптар; параметрлер және өлшемдер; типтері; конструкция; маркалар; сортаменттер; қабылдау ережелері; қадағалау әдістері; жөндеу және пайдалану ережелері; типтік технологиялық процестер және т.б.</p>
+            <p class="paragraph-indent">Ғылыми-зерттеу жұмыстарын құру үшін патенттік құжаттар маңызды. Патенттік құжаттар жоғарғы дәрежелі маңызға ие. Олар жаңа әрі қажетті экспертизаларды қозғайды.</p>
+            <p class="paragraph-indent">Бірінші басылымға шықпайтын құжаттар қажетті экземплярды көбейте алады және басылымның заңдарын қолданады. Басылымға шықпайтын бірінші құжаттардың негізгі түрлері: ғылыми-техникалық есептемелер, диссертациялар, депонировалық жазылымдар, ғылыми аудармалар, конструкторлық құжаттамалар, өткізілген ғылыми-техникалық конференциялардың, съездердің, симпозиуимның, семинарлардың ақпараттық мәліметтері.</p>
+            <p class="paragraph-indent">Екінші құжаттар және басылымдар: анықтамалық, обзорлық, рефераттық және библиографикалық болып бөлінеді.</p>
+            <p class="paragraph-indent"><i>Анықтамалық басылымдарға: </i>теориялық мәндер қорытындылары, әртүрлі параметрлер және олардың мәндері, өндірістік сипаттамалардың материалдары жатады. Обзорлық басылымдарға: белгілі бір уақыт аралығында анықталған алғашқы көздердің үлкен көлемінен алынған жинау, жүйелеу және логикалық жалпылау қорытындылар мәліметінің концентрациялық ақпараттары жатады. Реферативтік басылымдарға: реферативтік журналдар, реферативтік жинақтар, бірінші құжатттардың қысқартылған шығармалары немесе олардың негізгі фактілік мәліметтер және қорытындылар бөлімі жатады. Реферативтік журналдар- бұл журналдың периодтық басылымдар немесе басылымға шыққан құжаттар немесе олардың бөлімінен тұратын рефераттар. Реферативтік жинақтар- бұл басылымға шықпайтын құжаттар рефераттарынан тұратын периодтық емес немесе жалғасушы периодтық басылымдар. (оларға басылымға шыққан шетел материалдарының рефераттарын кіргізуге болады).</p>
+            <p class="paragraph-indent">Библиографикалық көрсеткіштерге басылымға шыққандардың библиографикалық көрсеткішінен тұратын журнал немесе кітап типті басылымдар жатады. Библиографикалық көрсеткіштер орналасу принциптері бойынша: жүйелік, яғни ғылым және техника областарына сәйкес жүйелер классификациялар көрсеткіштер; заттық, яғни алфавиттік қатармен орналасқан қажетті заттар қатарының көрсеткіші.</p>
+            <p class="paragraph-indent"><strong>Екінші басылымға шықпайтын құжаттарға:</strong> тіркеу және ақпараттық карталары, диссертацияның учеттік карточкалары, жоспарланбаған аудармалар және қолдан жазылған көрсеткіштер, «Стандарттық емес құжаттардың конструкторлық құжаттамасы» карточкалары жатады. Сонымен қатар оларға: басылымға шығатын, бірақ жазылым бойынша жіберілетін екінші құжаттар (ҒЗЖ тіркеу бюллетендері, ҒЗЖ рефераттар жинағы және т.б.) да жатады.</p>
+            <p class="paragraph-indent"><strong>Құжаттық классификация - </strong>Құжаттық классификация - бұл кітапханалы-библиографикалық (құжаттық) классификация болып табылатын документальдық фонд қатарының дәстүрлі зат. Соның ішінде көбіне кеңінен таралғаны- Универсальдық ондық классификация (УОК). Универсальдық ондық классификация (УОК) әлемнің 50 елінде таралған және Универсальдық ондық классификация (УОК) кестесін ары қарай игеруге, оның жағдайына және басылуына жауап беретін Халықаралық Федерация құжатының хұқықтық негізі болып табылады.</p>
+            <p class="paragraph-indent">Универсальдық ондық классификация (УОК) негізгі және көмекші кестелерден тұрады. Негізгі кесте адамның білімінің жүйеленуі көмегі арқылы сәйкесінше түсінік және оның индексі. Негізгі кестенің бірінші қатарындағы сандар мына кластарға бөлінеді: 0-Жалпы бөлім, Ғылым. Мекеме. Білім әрекеті. Таңбалар және белгілер. Құжаттар және басылымдар.; 1- Философия; 2- Религия; 3- Экономика. Еңбек. Хұқық; 4- 1961 жылдан бастап бос; 5- Математика. Табиғи ғылымдар; 6- Негізгі ғылымдар. Медицина. Техника; 7- Өнер. Негізгі өнер. Фотография: Музыка; 8- Тіл білімі. Филология. Көркем әдебиеттер. Әдебиеттану; 9-Әлемтану. География. Биология. Тарих.</p>
+            <p class="paragraph-indent">Әр класс оншақты бөлімдерге бөлінеді. Ал бөлімдердің өзі бірнеше ұасқ бөлімшелерге бөлінеді. Индексті дәл оқу үшін әр үш цифрдан кейін нүкте қойылады. (нуктелер оқылғанда айтылмайды, тек қана үзіліс арқылы көрінеді). Цифрдан кейінгі қойылған сан мағынаны өзгертпейді, тек қана оларды анықтай түседі. Мысалы: 5- Математика. Табиғи ғылым; 53- Физика; 536- Термодинамика және тағы сол сияқтылар.</p>
+            <p class="paragraph-indent">Универсальдық ондық классификацияның (УОК) негізгі кестесі қатарына индекс детальдарын ары қарай өткізіп, анықтайтын көмекші кестелер қойылады. Олар арнайы, яғни белгілі бір анықталған бөлім сызбасын қолданатын кестелер; жалпы, яғни барлық бөлімдер үшін қолданылатын болып екіге бөлінеді.</p>
+            <p class="paragraph-indent">Жалпы Универсальдық ондық классификацияның (УОК) анықтағыштары барлық жүйелерде қолданылатын категориялар және белгілерді білдіреді. Уақыт (тырнақша); орын (жақша); тіл (теңдік белгісі); материалдар (дефис,ноль,бес); елдер және расы (жақша, теңдік); материалдар сипаттамасы және формасы (жақша, ноль); әртүрлі тұрғыда (нүкте, ноль, ноль). Мысалы: жалпы анықтағыштарды қолдану; =20(ағылшын тілінде); (083.74)- (стандарттар және басқа да нормативті құжаттар); (47+57) (СССР); (-20) (ағылшын) «1982.08.22» (22 шілде 1982жыл); 003.1 (экономикалық тұрғыда); 621.789.1-033.5 (шыны тара); 622-05 (горняктар).</p>
+            <p class="paragraph-indent">Қосу белгілері (+)- «қосу» немесе «және» деп айтылады, яғни екі немесе одан да көп түсініктің қосылуы. Мысалы: 629.76+629.73 авария және техника. (/) таңбасы бөлу немесе оған дейін және одан кейін деген мағынаны білдіреді. Мысалы: 622.332/335 құрамында антирацит және тас көмірлер, магниттер, қара көмірлер кіретін көмірлер.</p>
+            <p class="paragraph-indent">(: ) қос нүкте немесе оған қатысты деген мағынаны білдіреді. Мысалы: 31:63 Ауылшаруашылық статистикасы, 31- статистика, ал 63- ауылшаруашылығы.</p>
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture1.html">⬅️
+ Алдыңғы дәріс</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Келесі дәріс ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Тестті бастау</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>2-дәріс бойынша тест</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. Ақпаратты іздеуді ұйымдастырудың негізгі мақсаты:</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> Қажетті ғылыми ақпаратты тиімді және дәл табу </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Ақпаратты сақтау </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Мәліметтерді жою </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Құжаттарды көшіру </label>
+        </div>
+        <div class="test-question">
+          <p>2. Ақпарат көздерінің негізгі түрлері:</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> Біріншілік және екіншілік </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Жеке және ұжымдық </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Сандық және аналогтық </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Ашық және жабық </label>
+        </div>
+        <div class="test-question">
+          <p>3. Біріншілік ақпарат көзіне жатады:</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Ғылыми мақала, диссертация, есеп </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Энциклопедия </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Шолу немесе реферат </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Каталог </label>
+        </div>
+        <div class="test-question">
+          <p>4. Екіншілік ақпарат көзі дегеніміз:</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Біріншілік деректерді талдап, жинақтайтын ақпарат </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Эксперименттік мәліметтер </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Тікелей бақылау нәтижесі </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Тәжірибелік өлшеу </label>
+        </div>
+        <div class="test-question">
+          <p>5. Ақпарат іздеу процесінің негізгі кезеңдері:</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> Тапсырманы анықтау → Іздеу стратегиясын құру → Ақпарат көздерін таңдау → Нәтижелерді талдау </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Ақпаратты сақтау → Нәтижені бағалау → Іздеу жүйесін жабу </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Қорытынды жазу → Талдау → Кітапханаға бару </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Мәліметтерді көшіру → Сақтау → Тексеру </label>
+        </div>
+        <div class="test-question">
+          <p>6. Ақпаратты іздеуде ең көп қолданылатын құрал:</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> Электрондық деректер базасы және іздеу жүйелері </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Қағаз дәптер </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Радио және теледидар </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Әлеуметтік желілер </label>
+        </div>
+        <div class="test-question">
+          <p>7. Ақпаратты іздеу тиімділігін арттыру тәсілі:</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> Кілттік сөздер мен логикалық операторларды дұрыс қолдану </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Барлық дереккөздерді бірдей қарап шығу </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Тек бір сайтты пайдалану </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Рандомдық іздеу </label>
+        </div>
+        <div class="test-question">
+          <p>8. Ақпаратты іздеу жүйесіне мысал:</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> Google Scholar, Scopus, Web of Science </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Microsoft Word </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Paint </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Excel </label>
+        </div>
+        <div class="test-question">
+          <p>9. Ақпаратты іздеуде логикалық операторлар қандай мақсатта қолданылады?</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> Іздеу шарттарын нақтылау және шектеу үшін </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Мәтінді безендіру үшін </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Сілтемелер жасау үшін </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Мәліметтерді көшіру үшін </label>
+        </div>
+        <div class="test-question">
+          <p>10. Ғылыми ақпаратты бағалаудың негізгі критерийлері:</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> Сенімділік, өзектілік, дәлдік, жаңашылдық </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Ұзындық және көлем </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Құны мен орналасуы </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Түс пен қаріп түрі </label>
+        </div>
+
+      <button type="submit">✅ Тапсыру</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Авторлық құқықпен қорғалатын нысандар туралы мәліметтерді мемлекеттік тізілімге енгізу жөніндегі №18807 куәлік, 2021 жылғы 17 маусым</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Келесі дәріс";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Барлық сұрақтарға жауап беріңіз.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Құттықтаймыз! Нәтиже: ${percent}% — Келесі дәріс ашылды. 2 секундтан кейін бетке қайтамыз...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Нәтиже: ${percent}%. Қайта тапсырып көріңіз.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Қайта тапсыру";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

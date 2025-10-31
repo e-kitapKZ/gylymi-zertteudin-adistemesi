@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Глоссарий – Ғылыми зерттеу әдістемесі</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background: #f6fff7;
+      font-family: "Times New Roman", Times, serif;
+      margin: 0;
+      color: #333;
+      user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+
+    /* --- Тақырып --- */
+    .header {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* --- Меню --- */
+    .menu {
+      background: #388e3c;
+      position: sticky;
+      top: 60px;
+      z-index: 9;
+    }
+
+    .menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .menu li {
+      margin: 5px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: #66bb6a;
+    }
+
+    /* --- Глоссарий --- */
+    .glossary-section {
+      max-width: 1000px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .glossary-section h2 {
+      color: #2e7d32;
+      margin-bottom: 25px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .glossary-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: all 0.3s ease;
+      /* Жаңа: Жүктеу анимациясы үшін бастапқы жағдай */
+      opacity: 0;
+    }
+
+    /* Жаңа: Күшейтілген hover әсері */
+    .glossary-card:hover {
+      transform: translateY(-7px) rotate(0.5deg); 
+      box-shadow: 0 8px 30px rgba(46, 125, 50, 0.4); /* Жасыл түспен көлеңке */
+    }
+
+    .glossary-card h4 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .glossary-card p {
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #555;
+      background: #e8f5e9;
+      margin-top: 40px;
+    }
+
+    /* --- Телефон адаптация --- */
+    @media (max-width: 600px) {
+      .menu ul {
+        flex-direction: column;
+      }
+      .menu a {
+        text-align: center;
+      }
+      .glossary-section {
+        margin-top: 40px;
+      }
+    }
+
+    /* --- Жаңа: Карточкаларды жүктеу анимациясы (Fade-in) --- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .glossary-card {
+        animation: fadeIn 0.8s ease-out both;
+    }
+
+    /* --- Жаңа: Әріптік навигация стилі --- */
+    .alphabet-nav {
+      margin: 25px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .alphabet-nav a {
+      text-decoration: none;
+      color: white;
+      background: #4caf50; /* Ашық жасыл */
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 1.1rem;
+    }
+    .alphabet-nav a:hover {
+      background: #388e3c; /* Қою жасыл */
+      transform: scale(1.1);
+    }
+    /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+  <header class="header">
+    <h1>ҒЫЛЫМИ ЗЕРТТЕУДІҢ ӘДІСТЕМЕСІ</h1>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Басты бет</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Дәрістер</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Тәжірибе</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Тест</a></li>
+      <li><a href="glossary.html" class="active"><i class="fas fa-language"></i> Глоссарий</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> Әдебиеттер</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="glossary-section">
+      <h2>Ғылыми терминдер мен түсініктер</h2>
+
+      <div class="alphabet-nav" id="alphabetNav">
+        </div>
+      
+      <div class="glossary-grid" id="glossaryContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Авторлық құқықпен қорғалатын нысандар туралы мәліметтерді мемлекеттік тізілімге енгізу жөніндегі №18807 куәлік, 2021 жылғы 17 маусым</p>
+  </footer>
+
+  <script>
+    const glossary = [
+      {
+        term: "Талдау",
+        definition: "Күрделі объектіні немесе құбылысты егжей-тегжейлі зерделеу мақсатында құрамдас бөліктерге ыдыратуға негізделген ғылыми зерттеу әдісі. Ол негізгі қасиеттерді, белгілерді, себеп-салдарлық байланыстарды бөліп көрсету үшін қолданылады."
+      },
+      {
+        term: "Зерттеудің өзектілігі",
+        definition: "таңдалған тақырыптың қажеттілігі мен маңыздылығын негіздеу. Мәселенің неліктен дәл қазір зерттеуді қажет ететінін, оның практикалық немесе теориялық мәселелермен байланысын көрсетеді."
+      },
+      {
+        term: "Аңдатпа",
+        definition: "Зерттеудің мақсатын, әдістерін, нәтижелері мен маңызын қамтитын ғылыми жұмыс мазмұнының қысқаша мазмұны."
+      },
+      {
+        term: "Зерттеу базасы",
+        definition: "Зерттеу жүргізілетін ұйым, мекеме немесе платформа (эксперимент, мәліметтер жинау, тестілеу)."
+      },
+      {
+        term: "Библиографиялық шолу",
+        definition: "Мәселенің жай-күйін көрсететін ғылыми жарияланымдарды жүйелі талдау және ғылыми жаңалықты анықтауға негіз."
+      },
+      {
+        term: "Жарамдылық",
+        definition: "Зерттеу әдісі немесе құралы өлшенуі тиіс нәрсені өлшейтін дәлдік дәрежесі."
+      },
+       {
+        term: "Іріктеу",
+        definition: "Талдау жүргізу үшін жиынтықтан іріктелген объектілердің немесе бақылаулардың жиынтығы."
+      },
+       {
+        term: "Верификация",
+        definition: "Шындықпен салыстыру арқылы ғылыми деректердің, гипотезалардың немесе модельдердің ақиқаттығы мен дұрыстығын тексеру процесі."
+      },
+      {
+        term: "Гипотеза",
+        definition: "Құбылыстардың тексеруге ұсынылатын ықтимал байланыстары, заңдылықтары немесе себептері туралы болжам."
+      },
+      {
+        term: "Дедукция",
+        definition: "Жалпыдан нақтыға, теориядан нақты салдарға пайымдаудың логикалық әдісі."
+      },
+      {
+        term: "Зерттеу дизайны ",
+        definition: "Кезеңдердің реттілігін, деректерді жинау және талдау әдістерін, айнымалылар мен қатысушыларды бақылауды анықтайтын зерттеу жоспары."
+      },
+      {
+        term: "Постулат",
+        definition: "Теория шеңберінде дәлелсіз қабылданған, бірақ пайымдаудың бастапқы негізі ретінде қызмет ететін ереже."
+      },
+      {
+        term: "Репрезентативтілік",
+        definition: "Іріктеменің бүкіл жиынтықтың сипаттамаларын адекватты түрде көрсететін қасиеті."
+      },
+      {
+        term: "Зерттеу нәтижелері ",
+        definition: "Зерттеу барысында алынған жаңа білімдердің, фактілердің, заңдылықтардың жиынтығы."
+      },
+      {
+        term: "Жүйелік тәсіл ",
+        definition: "Объектіні өзара байланысты элементтерден тұратын жүйе ретінде қарастыратын әдіснамалық принцип"
+      },
+      {
+        term: "Синтез",
+        definition: "Талдау арқылы анықталған элементтерді біртұтас жүйеге біріктіру процесі."
+      },
+      {
+        term: "Статистикалық талдау",
+        definition: "Заңдылықтарды, тәуелділіктерді және нәтижелердің дұрыстығын анықтауға бағытталған мәліметтерді өңдеу әдістерінің жиынтығы."
+      },
+      {
+        term: "Теория",
+        definition: "Шындықтың белгілі бір саласының заңдылықтарын жалпылайтын білім жүйесі. Түсіндіру және болжау функцияларын орындайды."
+      },
+      {
+        term: "Зерттеу тақырыбы ",
+        definition: "Егжей-тегжейлі зерттеу үшін таңдалған мәселенің нақтыланған бөлігі."
+      },
+      {
+        term: "Ғылыми таным деңгейлері ",
+        definition: "Танымның эмпирикалық (бақылауға негізделген) және теориялық (модельдеу мен талдауға негізделген) деңгейлері."
+      },
+      {
+        term: "Гипотезаны нақтылау ",
+        definition: "Аралық деректерді талдау негізінде бастапқы болжамды түзету процесі."
+      },
+      {
+        term: "Эмпирикалық деректер ",
+        definition: "Бақылаулар, өлшеулер, сауалнамалар немесе эксперименттер нәтижесінде алынған ақпарат."
+      },
+      {
+        term: "Зерттеу кезеңдері ",
+        definition: "Ғылыми ізденіс кезеңдерінің бірізділігі: мәселені тұжырымдау, гипотезаны тұжырымдау, әдістерді таңдау, мәліметтерді жинау және талдау, қорытындылар."
+      }
+    ];
+
+    // **********************************************
+    // ЖАҢА ҚАДАМ: Терминдерді әліпби бойынша сұрыптау
+    // **********************************************
+    glossary.sort((a, b) => a.term.localeCompare(b.term, 'kk', { sensitivity: 'base' }));
+
+    // --- 1. Икондарды Терминдерге Тағайындау Функциясы ---
+    function getIconForTerm(term) {
+        const cleanTerm = term.trim(); 
+        switch (cleanTerm) {
+            case "Аңдатпа": return "fas fa-file-alt";
+            case "Библиографиялық шолу": return "fas fa-book-reader";
+            case "Верификация": return "fas fa-user-shield";
+            case "Гипотеза": return "fas fa-lightbulb";
+            case "Гипотезаны нақтылау": return "fas fa-tools";
+            case "Ғылыми таным деңгейлері": return "fas fa-layer-group";
+            case "Дедукция": return "fas fa-angle-double-down";
+            case "Жарамдылық": return "fas fa-check-double";
+            case "Жүйелік тәсіл": return "fas fa-sitemap";
+            case "Зерттеу базасы": return "fas fa-university";
+            case "Зерттеу дизайны": return "fas fa-drafting-compass";
+            case "Зерттеу кезеңдері": return "fas fa-stream";
+            case "Зерттеу нәтижелері": return "fas fa-chart-line";
+            case "Зерттеудің өзектілігі": return "fas fa-bullseye";
+            case "Зерттеу тақырыбы": return "fas fa-pen-nib";
+            case "Іріктеу": return "fas fa-users-cog";
+            case "Постулат": return "fas fa-certificate";
+            case "Репрезентативтілік": return "fas fa-project-diagram";
+            case "Синтез": return "fas fa-cubes";
+            case "Статистикалық талдау": return "fas fa-calculator";
+            case "Талдау": return "fas fa-search-plus";
+            case "Теория": return "fas fa-gopuram";
+            case "Эмпирикалық деректер": return "fas fa-database";
+            default: return "fas fa-language";
+        }
+    }
+
+    const container = document.getElementById("glossaryContainer");
+    const alphabetNav = document.getElementById("alphabetNav");
+
+    // Барлық бар карточкаларды өшіру
+    container.innerHTML = '';
+    
+    // --- 2. Карточкаларды Реттелген Күйінде Жинақтау ---
+    glossary.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.classList.add("glossary-card");
+
+      // Анимацияның кешігуін орнату
+      card.style.animationDelay = `${index * 0.1}s`; 
+
+      const iconClass = getIconForTerm(item.term.trim());
+      // Енді id бірінші әріп және тазаланған терминнің өзі болады (тезірек жылжу үшін)
+      const firstLetterId = item.term.trim().replace(/\s/g, '_'); 
+
+      card.innerHTML = `
+        <h4 id="${firstLetterId}">
+            <i class="${iconClass}" style="color: #388e3c; margin-right: 8px;"></i>
+            ${item.term}
+        </h4>
+        <p>${item.definition}</p>
+      `;
+      container.appendChild(card);
+    });
+
+    // --- 3. Әріптік Навигацияны Қайта Жасау ---
+    // Терминдердің бірінші әріптерін жинау және сұрыптау
+    const firstLetters = Array.from(new Set(glossary.map(item => item.term[0].toUpperCase()))).sort((a, b) => a.localeCompare(b, 'kk', { sensitivity: 'base' }));
+    
+    // Барлық бар әріптерді өшіру
+    alphabetNav.innerHTML = '';
+
+    firstLetters.forEach((letter) => {
+        const link = document.createElement("a");
+        link.href = `#${letter}`;
+        link.textContent = letter;
+
+        // Әріпті басқанда сәйкес терминге жылжу функциясы
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Осы әріптен басталатын бірінші терминнің ID-ін табу
+            const targetTerm = glossary.find(item => item.term[0].toUpperCase() === letter);
+            if (targetTerm) {
+                const targetId = targetTerm.term.trim().replace(/\s/g, '_');
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Тақырыптың үстінен сәл жоғары жылжу
+                    const headerHeight = document.querySelector('.header').offsetHeight + document.querySelector('.menu').offsetHeight + 20; 
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({
+                        top: elementPosition - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+        alphabetNav.appendChild(link);
+    });
+  </script>
+
+</body>
+</html>

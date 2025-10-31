@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дәріс №1. Ғылым классификациясы. Ғылыми-зерттеу жұмыстарының даму этаптары және классификациясы</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      background: #4caf50;
+      color: white;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+/* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Дәріс №1. Ғылым классификациясы. Ғылыми-зерттеу жұмыстарының даму этаптары және классификациясы</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Басты бет</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Дәрістер</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+    <div class="scientific-method">
+    <h2 class="title">Ғылыми әдіс</h2>
+
+    <div class="step step-1">
+        <div class="main-text">Бақылау</div>
+        <div class="sub-text">Нені байқадық?</div>
+    </div>
+
+    <div class="step step-2">
+        <div class="main-text">Гипотеза</div>
+        <div class="sub-text">Байқағанымыз не секілді?</div>
+    </div>
+
+    <div class="step step-3 has-loop">
+        <div class="main-text">Эксперимент</div>
+        <div class="sub-text">Гипотезаға тәжірибе жасау</div>
+    </div>
+
+    <div class="step step-4">
+        <div class="main-text">Нақтылау</div>
+        <div class="sub-text">Тәжірибенің нәтижесі қандай?</div>
+    </div>
+
+    <div class="step step-5">
+        <div class="main-text">Тексеру</div>
+        <div class="sub-text">Сенімді, өнімді нәтиже ме?</div>
+    </div>
+
+    <svg class="flow-arrow">
+        <defs>
+            <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
+                <polygon points="0 0, 6 2, 0 4" fill="#CC6633" />
+            </marker>
+        </defs>
+
+        
+    </svg>
+
+</div>
+
+    
+<h2><b>Лекция мақсаты </b>- ғылыми-зерттеу жұмыстарының даму этаптары және классификациясымен таныстыру.</h2>
+            <p class="paragraph-indent">
+                <strong>Ғылым</strong> - адамның табиғат пен қоғам туралы обьективті білімін қалыптастыруға мүмкіндік беретін танымның ең жоғаргы пішімі, оның практикалық қызметінің бір саласы. Адамзат қоғамының дамуы барысында ғылым сол қоғамның маңызды элеуметтік институтына және тікелей өндірістік күшіне айналды. <i>Ғылымның басты мақсаты</i> — ғылым заңдарының негізінде ашылып отырган болмыс құбылысы мен процесін болжау, түсіндіру және жүйелеп мазмұндап беру. Ғылым адамзат қоғамының ерте дәуірінен, адам баласының танымдық және өндірістік қажеттілігінің арасы ажырамай тұрған кезеңнен бастау алады.
+            </p>
+            <p class="paragraph-indent">Ежелгі Шыгыста (Мысыр, Үндістан, Қытай) болашақ ғылымға негіз болган білімнің алгашқы нышандары қалыптасты. Ғылымның алғышарты ретінде мифологияны атауга болады. Онда алғаш қоршаган орта туралы бүтін, тұтас, жан-жақты танымдық жүйе қалыптастыруға ұмтылыс болды. Бірақ, танымның бұл формасы өзінің діни-антропоморфты сипатына байланысты нағыз ғылым алшақ жатқан еді. Ғылымды қалыптастыру — мифологиялық жүйені сынау мен бұзуды талап етті. Ғылымның қалыптасуы үшін басқа да әлеуметтік жағдайлар: қогамдық қатынас пен Өндіріс дамуының жоғарғы деңгейі (ой еңбегі мен дене еңбегінің бөлнісі арқылы жеке тұлғалардың ғылыммен жүйелі түрде айналысуға мүмкіндік тудыру), сондай-ақ, әр түрлі халықтар мен мәдениеттерді еркін қабылдау мүмкіншілігіне жеткізетін бай және жан — жақты мәдени дәстүрдің болуы қажет еді. Мұндай жағдай б.з.б бғ-да Ежелгі Грецияда қалыптасты (Фалес, Демокрит, т.б), табиги бастау арқылы болмысты түсіндіретін мифологияга қарама-қарсы теориялық жүйе пайда болды. Мифологиядан бөліне отырып, теориялық натурфилософиялық білім синкретті түрде өзіне ғылым мен философияны танымдық бағытта біріктірді. Бірақ, бұл нақты теориялық білім болды, оның объективтілігі, логикалық көңілге қонымдылығы бірінші планға шықты. Ежелгі Грецияда дамыған ғылым (Аристотель және т.б.) қоғам мен табигат заңдылыцтарын ашып, мәдениет тарихында ұлы рөл атқарады; олар тұтастай алганда дүниетанымды білдіретін бұрынғы абстрактілі ұғымдар жүйесіне танымдық қызмет тәжірибесін енгізді, дүниетанымның объективті, табиги зацдылъқтарын тұрақты іздестіруді дәстүрге айналдырады, гылымның ерекше тәсілі дәлелдеу негізін қалыптастырады. Осы дәуірде натурфилософиядан білімнің кейбір салалары дарана бастады. Ежелгі грек гылымның эллинистік кезеңінде геометрия (Евкид), механика (Архимед), астрономия (Птолемей) жеке ғылым салалары түріне бөлініп шықты.</p>
+            <p class="paragraph-indent">Орта ғасырдарда гылымның дамуына Шығыс, араб елдері Орта Азия ғалымдары (әл-Фараби, Әбу Әли ибн Сина, Ибн Рушд т.б.) елеулі үлес қосты. Олар Ежелгі Грецияда қалыптасқан ғылым таным жетістіктерін сақтап кана қойган жоқ, оны көптеген салаларда толықтырып, дамытты. Шығысты әл-Фараби Аристотелъден кейінгі «екінші ұстаз» деп таныды. Орта ғасырларда араб елдері мен ислам діні тараған басқа да аймақтарда философия.</p>
+            <p class="paragraph-indent">Ғылым рухани өмірдің дербес факторы болып, дүниетанымның негізгі тірегіне айналды. (Леонардо да Винчи, Н. Коперник). Сондай-ақ, ғылым табиғат құбылыстарын жан-жақты зерттеп, адамзат танымның көкжиегін кецейте түсті. Ғылымның қарқынды дамуы, дүниенің жаңа бейнесін қалыптастырудағы рөлінің артуы, жаңа дәуірде ғылымды жоғары мәдени құндылық ретінде таңдау мен бағыттардың ғылымға қарап бой түзуіне ықпал етті. Қоғамдық өмір құбылыстарын тану саласындағы өзгерістер діннің «табиғи бастауын» іздеу, құқық, мораль т.б. «адам табиғаты» туралы түсініктер бағытындағы ізденістерден көрініс тапты (Б. Спиноза, Т Гоббс, Дж. Локк, т.б.). «Ақыл-ой сәулесін» таратар ғылым әлеуметтік шынайы өмірде кездесетін кемшіліктерге қарсы тұрар антитеза ретінде қабылданды.</p>
+            <p class="paragraph-indent">Ғылымның басқа салалары бойынша алынған нэтижелер негізінде оларды жан-жақты және терең қорыту міндеті алга қойылды. Энергияның сақталуы мен айналуы заңының ашылуы (Р. Майер, Дж.Джоуль, Г.Гельмгольц). Клетка теориясын тұжырымдау (Т. Шван, М.Шлейден) барлық тірі организмдердің біртекті құрылымын көрсетті. Биологиядағы эволюциялық ілім (Ч. Дарвин) жаратылыстануға даму идеясын енгізді. Элементтердің периодтық жүйесі (ДИ. Менделеев) заттың барлық белгілі түрлерінің ішкі бірлігінің барлығын көрсетті.</p>
+            <p class="paragraph-indent">Ғылымның өз заңдарын ашуға бағытталған қызметі — түсіндіру мен болжау болып табылады. Ғылым деректен басталып, деректен аяқталады, бірақ бұл екі дерек бір нәрсе емес, бастапқы дерек — теориялық мазмұнмен «қиындатылған», ал қорытындылаушы дерек тәжірибеден туған теориялық тұжырымдардың жемісі (заңдардың ашылуы) болып табылады.</p>
+            <p class="paragraph-indent">Деректен — заңға, ал одан ғылыми теорияға тура жол жоқ. Ғылым заңын ашуда теориялық білімнің формасы ретінде гипотеза шешуші маңызға ие болады. Гипотезаны ұсыну үшін: ең аз мөлшердегі белгілі бір дерек (кемінде бір классикалық дерек); зат (құбылыс) туралы ұғымды қалыптастырудың белгілі бір сатылары; дерек пен қолданылып жүрген теория арасындағы қарама-қарсылықты сипаттайтын, проблемалық ситуация болуы қажет. Қазіргі заманға ғылым заңдарының қалыптасуын тануда суьектінің рӨлі артып отыр (мысалы: салыстырмалық теоремасы, квант механикасы). Ғылым заңдарын ашуда оның бастапқы негіздеріне талдау жасаудың маңызы зор. Осы бастапқы негізден шыгып, бірқатар аралық тізбектен Өтіп, объективті қарама қарсылықтарды шешу арқылы жалғасын тапқан күрделі тізбек өзгеріске ұшырай келе, дамыған теорияға айналады (мысалы: салыстырмалық теориясының бастауы, салыстырмалық принципі болды). Заңды ашу жолындағы ізденіс зерттелу үстіндегі нысанның маңызды емес, екінші қатардағы қасиеті мен байланысынан алшақтауды, оған назар аудармаудан талап етеді, басқаша айтқанда оны «таза» күйінде қарастыру қажет. Ғылымдағы абстрактілеуді суъективті тәсіл деп ұғуға болмайды. Оның ғылымдағы рӨлі зерттелудегі ақиқатқа қол жеткізуге жәрдемдесуімен анықталады. Ал әлеуметтік институт ретінде ғылым еңбек бөлінісінің нәтижесінде дамитын жаңа сападағы Өндірістік күш болып табылады.</p>
+            <p class="paragraph-indent">Ғылым еңбек процесін жетілдіре отырып, оның жаңа механизмін құрады. Ғылымның өндірістегі рөлі жаңа машиналар, технологиялар түрінде көрінеді. Адам күшін табиғат күшімен алмастыру бірінші өнеркәсіптік революцияға алып келді. Керісінше, машиналық өндіріс ғылымның жаңа қарқынмен дамуына жол ашты. Осылайша 19 ғ-да техника әлемінде соны ғылыми жаңалықтар (машиналар мен механизмдер теориясы, материалдар, кедергісі, т.б.) ашылды. Екінші өндірістік революция кибернетиканың тууымен, жаңа өндірістік автоматтардың пайда болуымен байланысты болды. Қазіргі замангы ғылымды өндірістік күш ретінде энергия, тіпті оны үнемдеу де көп қызықтырмайды, керісінше, ақпарат өңдеу, соның негізінде өндіріс пішімділігіне қол жеткізу алдыңгы орынға шықты. Адам тікелей өндіріс процесінің шеңберінен шығарылып қана қоймайды, ол мүлде жаңа сападағы техникалық әлем қалыптастыра отырып, ацпараттық моделъдермен жұмыс істей бастады. Басқару мен жоспарлауды автоматтандыру қазіргі ғылыми-техникалық рееолюцияның басты ерекшелігі болып табылады. Жаратылыстану және техникалық ғылымдар осыған сай қогамдық ғылымдар мен жақындасуда.</p>
+            
+
+           <div class="navigation-controls">
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Келесі дәріс ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Тестті бастау</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>2-дәріс бойынша тест</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+                    <p>1. Ғылымның негізгі мақсаты:</p>
+                    <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> Жаңа білім алу және объективті шындықты түсіндіру </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Тәжірибелік жұмыс жүргізу </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Эксперимент нәтижелерін сақтау </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Қолданбалы есептерді орындау </label>
+                </div>
+                <div class="test-question">
+                    <p>2. Ғылымның негізгі түрлері:</p>
+                    <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> Табиғаттану, техникалық, әлеуметтік-гуманитарлық </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Іс жүргізу және басқару </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Тіл және мәдениет </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Құқық және саясат </label>
+                </div>
+                <div class="test-question">
+                    <p>3. Ғылыми зерттеу жұмыстарының даму этаптары дұрыс ретпен көрсетілген:</p>
+                    <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Мәселені қою → Гипотеза құру → Эксперимент → Нәтижелерді талдау → Қорытынды </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Эксперимент → Гипотеза → Мәселені қою → Қорытынды </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Қорытынды → Нәтиже → Гипотеза → Тексеру </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Мәселені қою → Қорытынды → Эксперимент → Гипотеза </label>
+                </div>
+                <div class="test-question">
+                    <p>4. Ғылым классификациясы нені білдіреді?</p>
+                    <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Ғылым салаларын мазмұны мен зерттеу объектісіне қарай топтастыру </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Ғалымдардың өмірбаянын анықтау </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Эксперименттік база құру </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Дәрістерді жүйелеу </label>
+                </div>
+                <div class="test-question">
+                    <p>5. Теориялық зерттеу түрі қандай белгілермен сипатталады?</p>
+                    <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> Модельдер мен теориялар жасау арқылы құбылыстарды түсіндіру </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Тәжірибелер жүргізу және өлшеу </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Нақты объектілермен тікелей жұмыс істеу </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Сауалнама мен тестілеу қолдану </label>
+                </div>
+                <div class="test-question">
+                    <p>6. Қолданбалы зерттеу жұмыстарының мақсаты:</p>
+                    <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> Теориялық білімді практикада пайдалану </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Жаңа теория жасау </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Құбылысты түсіндіру </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Ғылыми мектеп құру </label>
+                </div>
+                <div class="test-question">
+                    <p>7. Ғылыми зерттеу кезеңдерінің соңғы сатысы:</p>
+                    <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> Қорытынды жасау және нәтижелерді жариялау </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Деректер жинау </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Талдау жүргізу </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Гипотеза ұсыну </label>
+                </div>
+                <div class="test-question">
+                    <p>8. Ғылымның басты белгісі:</p>
+                    <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> Объективтілік және дәлелділік </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Танымдық қызығушылық </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Әлеуметтік бедел </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Практикалық тәжірибе </label>
+                </div>
+                <div class="test-question">
+                    <p>9. Эмпирикалық зерттеу әдістеріне жатады:</p>
+                    <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> Бақылау, эксперимент, өлшеу </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Анализ және синтез </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Модельдеу және теориялық пайымдау </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Абстракция және дедукция </label>
+                </div>
+                <div class="test-question">
+                    <p>10. Ғылыми-зерттеу жұмыстарының нәтижесі қай формада беріледі?</p>
+                    <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> Есеп, баяндама, мақала, диссертация түрінде </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Әңгіме және пікірталас түрінде </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Көрме түрінде </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> Тест және сауалнама түрінде </label>
+                </div>
+
+      <button type="submit">✅ Тапсыру</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Авторлық құқықпен қорғалатын нысандар туралы мәліметтерді мемлекеттік тізілімге енгізу жөніндегі №18807 куәлік, 2021 жылғы 17 маусым</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Келесі дәріс";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Барлық сұрақтарға жауап беріңіз.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Құттықтаймыз! Нәтиже: ${percent}% — Келесі дәріс ашылды. 2 секундтан кейін бетке қайтамыз...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Нәтиже: ${percent}%. Қайта тапсырып көріңіз.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Қайта тапсыру";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

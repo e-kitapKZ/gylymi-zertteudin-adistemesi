@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ғылыми зерттеу әдістемесі</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- Обложка книги -->
+<div id="cover">
+  <div class="cover-top">
+    <p class="university">С.Сейфуллин атындағы Қазақ агротехникалық университеті</p>
+    <hr class="line">
+  </div>
+  <h1 class="cover-title">ҒЫЛЫМИ ЗЕРТТЕУДІҢ ӘДІСТЕМЕСІ</h1>
+  <div class="cover-authors">
+    <p>Шаушенова Анаргуль Гимрановна</p>
+    <p>Нурпейсова Ардак Алдановна</p>
+  </div>
+  <p class="year">2021</p>
+  <button id="openBookBtn">📖 Кітапты ашу</button>
+</div>
+
+<!-- Основной контент -->
+<div id="mainContent">
+  <header class="header">
+    <h1>ҒЫЛЫМИ ЗЕРТТЕУДІҢ ӘДІСТЕМЕСІ</h1>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html" class="active"><i class="fas fa-home"></i> Басты бет</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Дәрістер</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Тәжірибе</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Тест</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Глоссарий</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> Әдебиеттер</a></li>
+      
+    </ul>
+  </nav>
+
+<main class="content">
+  <section class="book-info">
+    <div class="authors-section">
+      <h2 class="authors-title">Авторлар</h2>
+      <div class="authors">
+        <div class="author-card">
+          <img src="author1.jpg" alt="Шаушенова Анаргүл" class="author-img">
+          <h3>Шаушенова Анаргуль Гимрановна</h3>
+          <p>техника ғылымдарының кандидаты, аға оқытушы</p>
+        </div>
+        <div class="author-card">
+          <img src="author2.jpg" alt="Нұрпейісова Ардақ" class="author-img">
+          <h3>Нурпейсова Ардак Алдановна</h3>
+          <p>аға оқытушы</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="university-info"><strong>С. Сейфуллин атындағы Қазақ агротехникалық университеті</strong></p>
+  </section>
+</main>
+
+
+  <footer class="footer">
+    <p>© Авторлық құқықпен қорғалатын нысандар туралы мәліметтерді мемлекеттік тізілімге енгізу жөніндегі №18807 куәлік, 2021 жылғы 17 маусым</p>
+  </footer>
+</div>
+
+<script>
+document.getElementById("openBookBtn").addEventListener("click", () => {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("mainContent").style.display = "block";
+});
+</script>
+
+</body>
+</html>
